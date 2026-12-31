@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#080d25">
+    <title>Happy New Year 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="intro" id="intro">
+        <div class="year">
+            <span id="year2026">2026</span>
+            <span id="year2027">2027</span>
+            <span class="year-hat">🎅</span>
+        </div>
+        <p></p>
+    </section>
+
+    <main class="scene" id="scene">
+        <div class="sky">
+            <div class="moon">🌙</div>
+            <div class="stars"></div>
+            <canvas id="fireworks"></canvas>
+        </div>
+
+        <div class="snow-container" id="snowContainer"></div>
+
+        <div class="background">
+            <div class="mountain mountain-one"></div>
+            <div class="mountain mountain-two"></div>
+            <div class="house house-one">🏠</div>
+            <div class="house house-two">🏡</div>
+            <div class="christmas-tree">🎄</div>
+        </div>
+
+        <header class="hero-title">
+            <h1>Happy New Year</h1>
+            <p>✨ Welcome to 2027 ✨</p>
+        </header>
+
+        <!-- SANTA AND GIFTS -->
+        <section class="santa-area">
+            <div class="santa">
+                <div class="santa-face">🎅</div>
+
+                <div class="gift gift-one" data-letter="0">
+                    <span class="gift-snow"></span>
+                    🎁
+                </div>
+
+                <div class="gift gift-two" data-letter="1">
+                    <span class="gift-snow"></span>
+                    🎁
+                </div>
+            </div>
+        </section>
+
+        <!-- LETTER -->
+        <div class="letter-overlay" id="letterOverlay">
+            <div class="letter">
+                <button class="close-letter" id="closeLetter">×</button>
+                <div class="letter-icon">💌</div>
+                <h2 id="letterTitle"></h2>
+                <p id="letterText"></p>
+                <div class="letter-footer">With love ✨</div>
+            </div>
+        </div>
+
+        <!-- SNOWMAN GAME -->
+        <section class="game-area">
+            <div class="game-heading">
+                <h2>☃️ خوندی نامه هارو عشقم حالا نوبت برف بازیه!</h2>
+            </div>
+
+            <div class="snow-ground" id="snowGround">
+                <div class="snow-pile" id="snowPile"></div>
+
+                <!-- ACCESSORIES -->
+                <div class="accessories" id="accessories">
+
+                    <div class="item" data-item="hat" data-size="48" title="کلاه">🎩</div>
+
+                    <div class="item carrot-item" data-item="carrot" data-size="48" title="هویج"></div>
+
+                    <div class="item stick-item"
+                         data-item="stick"
+                         data-size="48"
+                         title="چوب"></div>
+
+                    <div class="item stick-item reverse-stick"
+                         data-item="stick"
+                         data-size="48"
+                         title="چوب"></div>
+
+                    <div class="item button-item" data-item="button" data-size="48" title="دکمه"></div>
+                    <div class="item button-item" data-item="button" data-size="48" title="دکمه"></div>
+                    <div class="item button-item" data-item="button" data-size="48" title="دکمه"></div>
+                    <div class="item button-item" data-item="button" data-size="48" title="دکمه"></div>
+                    <div class="item button-item" data-item="button" data-size="48" title="دکمه"></div>
+
+                </div>
+
+                <p class="game-hint">
+                </p>
+            </div>
+
+            <div class="size-panel">
+                <label for="sizeSlider">اندازه وسیله:</label>
+                <input type="range" id="sizeSlider" min="20" max="130" value="48" step="1">
+                <span id="sizeValue">48px</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

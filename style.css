@@ -1,0 +1,839 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #080d25;
+    color: white;
+    font-family: Tahoma, sans-serif;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #19264b, #080d25 75%);
+    transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.year {
+    position: relative;
+    direction: ltr;
+    font-size: clamp(75px, 18vw, 180px);
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #ffdf82;
+    text-shadow: 0 0 12px #ffb52e, 0 0 35px #ff7b24;
+}
+
+#year2027 {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(.5) rotate(-12deg);
+}
+
+.year-hat {
+    position: absolute;
+    top: -35px;
+    right: 12%;
+    font-size: clamp(35px, 6vw, 70px);
+    transform: rotate(-20deg);
+}
+
+.year-text-change #year2026 {
+    animation: yearOut .7s forwards;
+}
+
+.year-text-change #year2027 {
+    animation: yearIn 1s .25s forwards;
+}
+
+@keyframes yearOut {
+    to {
+        opacity: 0;
+        transform: scale(1.5) rotate(10deg);
+        filter: blur(15px);
+    }
+}
+
+@keyframes yearIn {
+    0% {
+        opacity: 0;
+        transform: scale(.5) rotate(-12deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.12) rotate(3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.intro p {
+    margin-top: 22px;
+    color: #cbdcff;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* MAIN SCENE */
+
+.scene {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #080d25 0%,
+        #111c43 55%,
+        #273c70 100%
+    );
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+.scene.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* SKY */
+
+.sky,
+.background,
+.snow-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sky {
+    z-index: 0;
+}
+
+.moon {
+    position: absolute;
+    top: 5%;
+    right: 10%;
+    font-size: clamp(35px, 5vw, 60px);
+    filter: drop-shadow(0 0 20px #dceaff);
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 30% 40%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 15%, white 99%, transparent),
+        radial-gradient(2px 2px at 85% 35%, white 99%, transparent),
+        radial-gradient(2px 2px at 50% 10%, white 99%, transparent),
+        radial-gradient(2px 2px at 90% 70%, white 99%, transparent);
+    background-size: 250px 250px;
+}
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* BACKGROUND */
+
+.background {
+    z-index: 0;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    width: 75%;
+    height: 35%;
+    background: linear-gradient(135deg, #263c71, #101a3c);
+    clip-path: polygon(0 100%, 40% 0, 100% 100%);
+}
+
+.mountain-one {
+    left: -20%;
+}
+
+.mountain-two {
+    right: -20%;
+    transform: scaleX(-1);
+    opacity: .7;
+}
+
+.house {
+    position: absolute;
+    bottom: 16%;
+    font-size: clamp(35px, 7vw, 85px);
+    filter: drop-shadow(0 0 15px #ffc66c);
+}
+
+.house-one {
+    left: 3%;
+}
+
+.house-two {
+    right: 3%;
+}
+
+.christmas-tree {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(45px, 8vw, 95px);
+}
+
+/* TITLE */
+
+.hero-title {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 22px 10px 0;
+}
+
+.hero-title h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 58px);
+    color: #fff1c3;
+    text-shadow: 0 0 10px #ffc65b, 0 0 25px #ff9e38;
+}
+
+.hero-title p {
+    margin-top: 6px;
+    color: #c7dcff;
+    font-size: clamp(11px, 2vw, 16px);
+}
+
+/* SANTA AND GIFTS */
+
+.santa-area {
+    position: relative;
+    z-index: 2;
+
+    /* Santa and gifts lower */
+    flex: 0 0 clamp(145px, 23vh, 205px);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    padding-bottom: 5px;
+}
+
+.santa {
+    position: relative;
+    width: 220px;
+    height: 145px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(12px);
+    animation: santaEnter 1.8s ease-out both;
+}
+
+@keyframes santaEnter {
+    from {
+        transform: translateY(180px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(12px);
+        opacity: 1;
+    }
+}
+
+.santa-face {
+    font-size: clamp(80px, 11vw, 110px);
+    filter: drop-shadow(0 0 20px #ff7777);
+}
+
+.gift {
+    position: absolute;
+    bottom: -12px;
+    font-size: clamp(40px, 6vw, 60px);
+    cursor: pointer;
+    filter: drop-shadow(0 0 12px #ffcb78);
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift-one {
+    left: -10px;
+}
+
+.gift-two {
+    right: -10px;
+    animation-delay: .5s;
+}
+
+@keyframes giftFloat {
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+/* Snow stays on gifts, not Santa's head */
+
+.gift-snow {
+    position: absolute;
+    top: 5px;
+    left: 7%;
+    width: 85%;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, white, #d9efff);
+    box-shadow: 0 0 8px white, 0 0 15px #bceaff;
+    pointer-events: none;
+}
+
+/* LETTER */
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 7, 25, .8);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.letter-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter {
+    position: relative;
+    width: min(450px, 100%);
+    padding: 42px 28px;
+    border-radius: 20px;
+    color: #493322;
+    text-align: center;
+    background: linear-gradient(145deg, #fff0d6, #e9c99e);
+    box-shadow: 0 0 35px rgba(255, 202, 120, .3);
+    transform: translateY(40px) scale(.85);
+    transition: .5s ease;
+}
+
+.letter-overlay.open .letter {
+    transform: translateY(0) scale(1);
+}
+
+.close-letter {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    border: 0;
+    background: transparent;
+    color: #70452f;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.letter-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.letter h2 {
+    margin-bottom: 16px;
+}
+
+.letter p {
+    line-height: 2.1;
+    font-size: 15px;
+}
+
+.letter-footer {
+    margin-top: 20px;
+    color: #a34a45;
+    font-family: Georgia, serif;
+}
+
+/* FALLING SNOW */
+
+.snow-container {
+    z-index: 4;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 6px white, 0 0 15px #a9dfff;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translate(var(--drift), 110vh);
+        opacity: .9;
+    }
+}
+
+/* GAME */
+
+.game-area {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    padding: 0 0 7px;
+}
+
+.game-heading {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: 0 8px 8px;
+    text-shadow: 0 0 12px #9bdcff;
+}
+
+.game-heading h2 {
+    font-size: clamp(17px, 3vw, 27px);
+    margin-bottom: 5px;
+}
+
+.game-heading p {
+    color: #d4eaff;
+    font-size: clamp(10px, 1.5vw, 13px);
+}
+
+/* SNOW GROUND */
+
+.snow-ground {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(215, 237, 255, .18) 55%,
+        #dcecff 100%
+    );
+}
+
+.snow-pile {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    background: #f4faff;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 -5px 25px #c9e8ff;
+    pointer-events: none;
+}
+
+/* ACCESSORY TRAY */
+
+.accessories {
+    position: absolute;
+    z-index: 10;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(5px, 1.5vw, 13px);
+
+    pointer-events: none;
+}
+
+/* ALL ITEMS */
+
+.item {
+    position: relative;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    min-width: 20px;
+    min-height: 20px;
+
+    flex: 0 0 auto;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+
+    font-size: 36px;
+    line-height: 1;
+
+    cursor: grab;
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+}
+
+.item.selected {
+    filter:
+        drop-shadow(0 0 5px #fff2b2)
+        drop-shadow(0 0 12px #ffd36c);
+}
+
+.item.dragging {
+    z-index: 1000;
+    cursor: grabbing;
+}
+
+/* THIN WOODEN STICKS */
+
+.stick-item::before {
+    content: "";
+    display: block;
+
+    width: 9%;
+    height: 72%;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #754322,
+        #d49a5c,
+        #8a512b
+    );
+
+    box-shadow: 1px 1px 3px rgba(0,0,0,.25);
+
+    transform: rotate(-25deg);
+}
+
+/* BUTTONS */
+
+.button-item::before {
+    content: "";
+    display: block;
+
+    width: 32%;
+    height: 32%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #7b7b91,
+        #242438 70%
+    );
+
+    border: 1px solid rgba(255,255,255,.45);
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,.25),
+        0 0 5px rgba(255,255,255,.2);
+}
+
+/* SNOWBALLS */
+
+.snowball-made {
+    position: absolute;
+    z-index: 6;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffffff,
+        #e9f5ff 60%,
+        #9fc7e9
+    );
+
+    box-shadow:
+        inset -8px -10px 18px rgba(80,130,180,.12),
+        0 0 14px #d9f0ff;
+
+    transform: translate(-50%, -50%);
+
+    touch-action: none;
+    cursor: grab;
+}
+
+.snowball-made:active {
+    cursor: grabbing;
+}
+
+/* HINT */
+
+.game-hint {
+    position: absolute;
+    z-index: 2;
+    bottom: 75px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #344a70;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* SIZE PANEL */
+
+.size-panel {
+    position: relative;
+    z-index: 20;
+
+    flex: 0 0 42px;
+
+    width: min(390px, 94%);
+    margin: 7px auto 0;
+    padding: 5px 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: rgba(17,32,70,.82);
+    border: 1px solid rgba(220,238,255,.3);
+    border-radius: 13px;
+    backdrop-filter: blur(12px);
+
+    color: white;
+    font-size: 12px;
+}
+
+.size-panel input {
+    flex: 1;
+    width: 100%;
+    min-width: 50px;
+    height: 28px;
+    accent-color: #ffc96b;
+    cursor: pointer;
+    touch-action: pan-x;
+}
+
+#sizeValue {
+    min-width: 42px;
+    direction: ltr;
+    text-align: center;
+    color: #ffe1a0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero-title {
+        padding-top: 15px;
+    }
+
+    .hero-title h1 {
+        font-size: clamp(25px, 7vw, 36px);
+    }
+
+    .hero-title p {
+        font-size: 11px;
+    }
+
+    .santa-area {
+        flex-basis: clamp(125px, 20vh, 155px);
+    }
+
+    .santa {
+        width: 190px;
+        height: 120px;
+    }
+
+    .santa-face {
+        font-size: 88px;
+    }
+
+    .gift {
+        font-size: 43px;
+        bottom: -9px;
+    }
+
+    .game-heading h2 {
+        font-size: 17px;
+    }
+
+    .game-heading p {
+        font-size: 10px;
+    }
+
+    .accessories {
+        gap: 5px;
+        bottom: 9px;
+    }
+
+    .item {
+        width: 38px;
+        height: 38px;
+        font-size: 30px;
+    }
+
+    .game-hint {
+        bottom: 65px;
+        font-size: 10px;
+    }
+
+    .size-panel {
+        flex-basis: 38px;
+        font-size: 10px;
+        margin-top: 5px;
+    }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+
+    .hero-title {
+        padding-top: 7px;
+    }
+
+    .santa-area {
+        flex-basis: 110px;
+    }
+
+    .santa {
+        height: 95px;
+    }
+
+    .santa-face {
+        font-size: 75px;
+    }
+
+    .gift {
+        font-size: 36px;
+    }
+
+    .game-heading {
+        padding-bottom: 4px;
+    }
+
+    .game-heading h2 {
+        font-size: 15px;
+    }
+
+    .game-heading p {
+        font-size: 9px;
+    }
+
+    .size-panel {
+        flex-basis: 34px;
+    }
+
+    .accessories {
+        gap: 4px;
+    }
+
+    .item {
+        width: 32px;
+        height: 32px;
+        font-size: 26px;
+    }
+
+    .game-hint {
+        bottom: 55px;
+    }
+}
+/* برعکس شدن چوب دوم برای حالت دست‌های آدم‌برفی */
+.stick-item.reverse-stick::before {
+    transform: rotate(25deg);
+}
+
+/* هویج کوتاه و بدون برگ */
+.carrot-item::before {
+    content: "";
+    display: block;
+    width: 75%;
+    height: 30%;
+
+    background: linear-gradient(
+        90deg,
+        #e96808,
+        #ffad32,
+        #ff8b18
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 50%,
+        0 100%,
+        12% 50%
+    );
+
+    border-radius: 3px;
+
+    filter: drop-shadow(
+        0 2px 3px rgba(0, 0, 0, .2)
+    );
+}
